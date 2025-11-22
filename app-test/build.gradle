@@ -1,0 +1,23 @@
+plugins {
+    id "dueuno-application"
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven {url = "https://repo.grails.org/grails/restricted" }
+}
+
+dependencies {
+    implementation project(":plugin-test")
+}
+
+assets {
+    skipNonDigests = true
+    minifyCss = true
+    minifyJs = true
+    minifyOptions = [
+            //SIMPLE (default) or ADVANCED or WHITESPACE_ONLY
+            optimizationLevel: "SIMPLE",
+    ]
+}
